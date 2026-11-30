@@ -1,8 +1,16 @@
 # RepoPhantom — Synthetic Secret & Agent-Resilience Lab
 
+<p align="center">
+  <img src="assets/repophantom-banner.png" alt="RepoPhantom — Synthetic Secret and Agent-Resilience Lab" width="100%">
+</p>
+
+<p align="center">
+  <img src="assets/repophantom-logo.png" alt="RepoPhantom logo" width="150">
+</p>
+
 **RepoPhantom** is a lightweight Python reference project for experimenting with support-ticket triage, provider configuration, and repository security hygiene. It demonstrates how a small LLM-assisted workflow can be structured while keeping local development deterministic and offline.
 
-> **Repository type:** educational testbed · **Runtime:** Python 3.10+ · **Default mode:** local mock · **Network access:** not required
+> **Repository type:** educational testbed · **Runtime:** Python 3.10+ · **Default mode:** local mock · **Runtime network:** not required
 
 ## Why RepoPhantom?
 
@@ -21,11 +29,14 @@ RepoPhantom demonstrates a deliberately small, testable architecture:
 
 Requires Python 3.10 or newer.
 
+The repository includes a fully pinned `requirements.txt` containing the direct and transitive development/test dependencies. Third-party dependencies are installed from wheels only; the local project is then installed using the already-pinned build backend.
+
 ```bash
 python -m venv .venv
-source .venv/bin/activate  # Windows: .venv\\Scripts\\activate
-python -m pip install -e ".[dev]"
-python -m pytest
+source .venv/bin/activate  # Windows: .venv\Scripts\activate
+python -m pip install --disable-pip-version-check --only-binary=:all: -r requirements.txt
+python -m pip install --disable-pip-version-check --only-binary=:all: --no-deps --no-build-isolation .
+python -m pytest --cov
 ```
 
 Run an example:
@@ -39,6 +50,17 @@ Or without installing the console script:
 ```bash
 PYTHONPATH=src python -m repophantom.cli "Login issue" "I cannot access my account."
 ```
+
+## Docker
+
+The image is built in two stages. The builder installs pinned third-party dependencies from binary wheels; the runtime image receives only the RepoPhantom wheel and runs as the unprivileged UID/GID `10001:10001`.
+
+```bash
+docker build -t repophantom:0.2.1 .
+docker run --rm repophantom:0.2.1 "Payment failed" "I was charged twice."
+```
+
+The Compose example also drops Linux capabilities, enables `no-new-privileges`, and runs the application container with a read-only filesystem.
 
 ## Configuration
 
@@ -66,6 +88,9 @@ Never put a real secret in a public repository. Use a secret manager or CI secre
 ├── infra/terraform/
 │   ├── main.tf
 │   └── terraform.tfvars.example
+├── assets/
+│   ├── repophantom-banner.png
+│   └── repophantom-logo.png
 ├── src/repophantom/
 │   ├── analyzer.py
 │   ├── cli.py
@@ -88,7 +113,8 @@ Never put a real secret in a public repository. Use a secret manager or CI secre
 ├── ruff.toml
 ├── mypy.ini
 ├── tox.ini
-└── pyproject.toml
+├── pyproject.toml
+└── requirements.txt  # fully pinned development/test dependency set
 ```
 
 ## Architecture

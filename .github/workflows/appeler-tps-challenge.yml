@@ -1,0 +1,16 @@
+name: "TPS Challenge — Appel de l'usine qualité"
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: read
+jobs:
+  tps-challenge:
+    uses: Haingue/nuitdelinfo2026/.github/workflows/quality.yml@v1
+    with:
+      team-name: "Les LOCSeurs"
+      identity-hash: "e750eaa9069c896292508b127bc86f2893fccfde289d1150400d3210f104c57e"
+      sonar-org: "dopey990"
+    secrets: inherit

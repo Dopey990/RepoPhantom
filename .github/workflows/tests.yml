@@ -11,16 +11,43 @@ jobs:
   test:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
         python-version: ["3.10", "3.11", "3.12"]
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
-      - name: Install package and test dependencies
-        run: python -m pip install -e ".[dev]"
+
+      - name: Create an isolated virtual environment
+        run: |
+          python -m venv .venv
+          echo "$GITHUB_WORKSPACE/.venv/bin" >> "$GITHUB_PATH"
+
+      - name: Install locked dependencies (wheels only)
+        run: >-
+          python -m pip install
+          --disable-pip-version-check
+          --no-cache-dir
+          --only-binary=:all:
+          -r requirements.txt
+
+      - name: Install RepoPhantom from the local source tree
+        run: >-
+          python -m pip install
+          --disable-pip-version-check
+          --no-cache-dir
+          --only-binary=:all:
+          --no-deps
+          --no-build-isolation
+          .
+
+      - name: Verify installed dependency consistency
+        run: python -m pip check
+
       - name: Run tests
         run: python -m pytest --cov

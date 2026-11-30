@@ -4,12 +4,17 @@ Thanks for taking an interest in RepoPhantom.
 
 ## Development setup
 
+Use the fully pinned dependency file so direct and transitive versions remain predictable:
+
 ```bash
 python -m venv .venv
 source .venv/bin/activate
-python -m pip install -e ".[dev]"
-python -m pytest
+python -m pip install --disable-pip-version-check --only-binary=:all: -r requirements.txt
+python -m pip install --disable-pip-version-check --only-binary=:all: --no-deps --no-build-isolation .
+python -m pytest --cov
 ```
+
+On Windows, activate the environment with `.venv\\Scripts\\activate`.
 
 ## Guidelines
 

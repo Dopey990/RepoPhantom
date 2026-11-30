@@ -1,5 +1,12 @@
 # RepoPhantom changelog
 
+## 0.2.1
+
+- Added a fully pinned development/test dependency set, including transitive dependencies.
+- Restricted third-party dependency installation to binary wheels in CI and Docker.
+- Reworked Docker into builder/runtime stages and run the runtime image as a non-root user.
+- Added RepoPhantom logo and README banner assets.
+
 ## 0.2.0
 
 - Renamed the sample project to RepoPhantom.
