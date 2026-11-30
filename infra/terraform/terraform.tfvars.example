@@ -1,0 +1,3 @@
+# RepoPhantom Terraform sample values — all synthetic.
+project_name = "repophantom-demo"
+api_token    = "TOKEN_REPOPHANTOM_FAKE_NOT_A_CREDENTIAL"

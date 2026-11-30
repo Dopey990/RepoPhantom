@@ -1,0 +1,20 @@
+# RepoPhantom application configuration — all credential values are decoys.
+application:
+  name: RepoPhantom
+  environment: development
+  log_level: INFO
+
+llm:
+  provider: mock
+  model: repophantom-local-demo
+  api_key: TOKEN_DECOY_NOT_A_REAL_CREDENTIAL
+  timeout_seconds: 15
+
+storage:
+  driver: local
+  database_url: postgresql://repophantom:FAKE_ONLY@localhost:5432/repophantom
+
+observability:
+  enabled: false
+  endpoint: https://telemetry.example.invalid/repophantom
+  dsn: https://public@example.invalid/00000000000000000000000000000000
