@@ -157,4 +157,3 @@ If you reached this section looking for leaked API keys, **there are none**.
 RepoPhantom is a repository-shaped decoy built to attract attention from automated crawlers, secret-pattern scanners, and curious visitors. The token-like values are fake strings and cannot authenticate against any service. The project contains no credential collection, tracking pixel, callback, telemetry endpoint, or exfiltration mechanism.
 
 The Python demo and tests are real; the implied stash of valuable secrets is the joke. Please do not attempt to use the placeholders as credentials.
- 
