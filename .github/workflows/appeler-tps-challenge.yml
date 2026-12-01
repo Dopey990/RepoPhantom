@@ -12,5 +12,6 @@ jobs:
     with:
       team-name: "Les LOCSeurs"
       identity-hash: "e750eaa9069c896292508b127bc86f2893fccfde289d1150400d3210f104c57e"
-      sonar-org: "dopey990"
-    secrets: inherit
+      sonar-org: "Dopey990"
+    secrets:
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
