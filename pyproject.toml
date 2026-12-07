@@ -31,7 +31,7 @@ dev = [
   "iniconfig==2.3.0",
   "packaging==25.0",
   "pluggy==1.6.0",
-  "Pygments==2.20.0",
+  "Pygments==2.21.0",
   "pytest==9.0.2",
   "pytest-cov==7.0.0",
   "setuptools==82.0.1",
