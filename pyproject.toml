@@ -29,7 +29,7 @@ dev = [
   "coverage==7.13.3",
   "exceptiongroup==1.3.2; python_version < '3.11'",
   "iniconfig==2.3.0",
-  "packaging==25.0",
+  "packaging==26.4",
   "pluggy==1.6.0",
   "Pygments==2.20.0",
   "pytest==9.0.2",
